@@ -1,0 +1,92 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comic Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'comics/styles.css' %}">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">CS</span>
+        <span class="brand-name">Comic Store</span>
+      </a>
+      <div class="header-search">
+        <input type="search" id="search-input" placeholder="Buscar comics, autores, editoriales..." autocomplete="off">
+        <button id="search-btn" aria-label="Buscar">Buscar</button>
+      </div>
+      <nav class="header-actions">
+        <button id="admin-btn" class="btn btn-ghost">Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>El mejor catálogo de comics</h1>
+      <p>Superhéroes, manga, terror y ciencia ficción. Filtra, busca y encuentra tu próxima lectura.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="filters">
+        <select id="filter-categoria" class="select">
+          <option value="">Todas las categorías</option>
+        </select>
+        <select id="filter-editorial" class="select">
+          <option value="">Todas las editoriales</option>
+        </select>
+        <select id="filter-condicion" class="select">
+          <option value="">Cualquier condición</option>
+          <option value="nuevo">Nuevo</option>
+          <option value="usado">Usado</option>
+          <option value="coleccion">Colección</option>
+        </select>
+        <select id="sort-order" class="select">
+          <option value="-precio">Precio: mayor a menor</option>
+          <option value="precio">Precio: menor a mayor</option>
+          <option value="titulo">Título A-Z</option>
+          <option value="-fecha_publicacion">Más recientes</option>
+        </select>
+      </div>
+      <div class="results-info">
+        <span id="results-count">Cargando...</span>
+      </div>
+    </div>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span>Cargando comics...</span>
+    </div>
+
+    <div id="error" class="error hidden">
+      <p id="error-msg">No se pudo conectar con el API.</p>
+    </div>
+
+    <div id="comics-grid" class="comics-grid"></div>
+
+    <nav id="pagination" class="pagination hidden" aria-label="Paginación"></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Comic Store &copy; 2026 &mdash; Frontend para la API Django REST</p>
+    </div>
+  </footer>
+
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modal-close" aria-label="Cerrar">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="{% static 'comics/app.js' %}"></script>
+</body>
+</html>

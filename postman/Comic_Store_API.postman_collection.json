@@ -1,0 +1,611 @@
+{
+  "info": {
+    "_postman_id": "3f5c1c9a-2c4e-4b8a-9f3d-2a7b6d4e8f01",
+    "name": "Comic Store API",
+    "description": "API REST de una tienda de comics (Django + Django REST Framework + SQLite).\n\n- Base URL: http://127.0.0.1:8000\n- Autenticacion: Basic Auth (usuario: admin, password: admin123)\n- Los metodos que modifican datos (POST/PUT/PATCH/DELETE) requieren autenticacion.\n\nEndpoints disponibles:\n- GET  /api/categorias/  (lista categorias)\n- GET  /api/editoriales/ (lista editoriales)\n- GET  /api/autores/     (lista autores)\n- GET  /api/comics/      (lista comics)\n\nFiltros y busquedas en /api/comics/:\n- ?categoria=<id>\n- ?editorial=<id>\n- ?autor=<id>\n- ?condicion=nuevo|usado|coleccion\n- ?search=<texto>  (busca por titulo, autor, editorial, descripcion)\n- ?ordering=precio | -precio | fecha_publicacion | titulo\n- ?page=<n>  (paginacion, 10 por pagina)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "django-comic-store"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "admin",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "admin123",
+        "type": "string"
+      },
+      {
+        "key": "saveHelperData",
+        "value": true,
+        "type": "boolean"
+      },
+      {
+        "key": "showPassword",
+        "value": false,
+        "type": "boolean"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "comic_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "categoria_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "editorial_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "autor_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Categorias",
+      "item": [
+        {
+          "name": "1. Listar categorias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/categorias/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categorias", ""]
+            },
+            "description": "Devuelve la lista paginada de categorias."
+          },
+          "response": []
+        },
+        {
+          "name": "2. Obtener categoria por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/categorias/{{categoria_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categorias", "{{categoria_id}}", ""]
+            },
+            "description": "Devuelve una categoria por su id."
+          },
+          "response": []
+        },
+        {
+          "name": "3. Crear categoria (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Fantasia\",\n    \"descripcion\": \"Comics de fantasia epica\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categorias/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categorias", ""]
+            },
+            "description": "Crea una categoria nueva. Requiere autenticacion."
+          },
+          "response": []
+        },
+        {
+          "name": "4. Actualizar categoria (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Fantasia Epica\",\n    \"descripcion\": \"Comics de fantasia epica actualizado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categorias/{{categoria_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categorias", "{{categoria_id}}", ""]
+            },
+            "description": "Actualiza TODOS los campos de la categoria (PUT)."
+          },
+          "response": []
+        },
+        {
+          "name": "5. Actualizar parcial (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"descripcion\": \"Solo actualizo la descripcion\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categorias/{{categoria_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categorias", "{{categoria_id}}", ""]
+            },
+            "description": "Actualiza solo los campos enviados (PATCH)."
+          },
+          "response": []
+        },
+        {
+          "name": "6. Eliminar categoria (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/categorias/{{categoria_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categorias", "{{categoria_id}}", ""]
+            },
+            "description": "Elimina una categoria por id. Requiere autenticacion."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Editoriales",
+      "item": [
+        {
+          "name": "1. Listar editoriales",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/editoriales/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "editoriales", ""]
+            },
+            "description": "Devuelve la lista paginada de editoriales."
+          },
+          "response": []
+        },
+        {
+          "name": "2. Obtener editorial por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/editoriales/{{editorial_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "editoriales", "{{editorial_id}}", ""]
+            },
+            "description": "Devuelve una editorial por su id."
+          },
+          "response": []
+        },
+        {
+          "name": "3. Crear editorial (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Viz Media\",\n    \"pais\": \"Estados Unidos\",\n    \"anio_fundacion\": 1986\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/editoriales/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "editoriales", ""]
+            },
+            "description": "Crea una editorial nueva. Requiere autenticacion."
+          },
+          "response": []
+        },
+        {
+          "name": "4. Actualizar editorial (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Viz Media\",\n    \"pais\": \"Estados Unidos\",\n    \"anio_fundacion\": 1986\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/editoriales/{{editorial_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "editoriales", "{{editorial_id}}", ""]
+            },
+            "description": "Actualiza todos los campos de la editorial (PUT)."
+          },
+          "response": []
+        },
+        {
+          "name": "5. Eliminar editorial (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/editoriales/{{editorial_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "editoriales", "{{editorial_id}}", ""]
+            },
+            "description": "Elimina una editorial por id. Requiere autenticacion."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Autores",
+      "item": [
+        {
+          "name": "1. Listar autores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/autores/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "autores", ""]
+            },
+            "description": "Devuelve la lista paginada de autores."
+          },
+          "response": []
+        },
+        {
+          "name": "2. Obtener autor por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/autores/{{autor_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "autores", "{{autor_id}}", ""]
+            },
+            "description": "Devuelve un autor por su id."
+          },
+          "response": []
+        },
+        {
+          "name": "3. Crear autor (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Robert Kirkman\",\n    \"biografia\": \"Creador de The Walking Dead e Invincible.\",\n    \"fecha_nacimiento\": \"1978-11-30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/autores/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "autores", ""]
+            },
+            "description": "Crea un autor nuevo. Requiere autenticacion."
+          },
+          "response": []
+        },
+        {
+          "name": "4. Actualizar autor (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Robert Kirkman\",\n    \"biografia\": \"Creador de The Walking Dead e Invincible.\",\n    \"fecha_nacimiento\": \"1978-11-30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/autores/{{autor_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "autores", "{{autor_id}}", ""]
+            },
+            "description": "Actualiza todos los campos del autor (PUT)."
+          },
+          "response": []
+        },
+        {
+          "name": "5. Eliminar autor (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/autores/{{autor_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "autores", "{{autor_id}}", ""]
+            },
+            "description": "Elimina un autor por id. Requiere autenticacion."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Comics",
+      "item": [
+        {
+          "name": "1. Listar comics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/comics/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "comics", ""]
+            },
+            "description": "Devuelve la lista paginada de comics (10 por pagina)."
+          },
+          "response": []
+        },
+        {
+          "name": "2. Obtener comic por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/comics/{{comic_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "comics", "{{comic_id}}", ""]
+            },
+            "description": "Devuelve el detalle de un comic con los datos completos de su autor, editorial y categoria."
+          },
+          "response": []
+        },
+        {
+          "name": "3. Crear comic (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"titulo\": \"Invincible\",\n    \"numero\": 1,\n    \"autor\": 6,\n    \"editorial\": 4,\n    \"categoria\": 1,\n    \"condicion\": \"nuevo\",\n    \"precio\": 14.99,\n    \"stock\": 12,\n    \"fecha_publicacion\": \"2003-01-01\",\n    \"portada_url\": \"https://example.com/invincible.jpg\",\n    \"descripcion\": \"Mark Grayson hereda los poderes de su padre Omni-Man.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/comics/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "comics", ""]
+            },
+            "description": "Crea un comic nuevo. Los campos autor, editorial y categoria reciben un ID. Requiere autenticacion."
+          },
+          "response": []
+        },
+        {
+          "name": "4. Actualizar comic (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"titulo\": \"Invincible\",\n    \"numero\": 1,\n    \"autor\": 6,\n    \"editorial\": 4,\n    \"categoria\": 1,\n    \"condicion\": \"usado\",\n    \"precio\": 9.99,\n    \"stock\": 10,\n    \"fecha_publicacion\": \"2003-01-01\",\n    \"portada_url\": \"https://example.com/invincible.jpg\",\n    \"descripcion\": \"Mark Grayson hereda los poderes de su padre Omni-Man.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/comics/{{comic_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "comics", "{{comic_id}}", ""]
+            },
+            "description": "Actualiza todos los campos del comic (PUT)."
+          },
+          "response": []
+        },
+        {
+          "name": "5. Actualizar parcial (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"stock\": 50,\n    \"precio\": 11.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/comics/{{comic_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "comics", "{{comic_id}}", ""]
+            },
+            "description": "Actualiza solo los campos enviados, por ejemplo el stock y el precio (PATCH)."
+          },
+          "response": []
+        },
+        {
+          "name": "6. Eliminar comic (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/comics/{{comic_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "comics", "{{comic_id}}", ""]
+            },
+            "description": "Elimina un comic por id. Requiere autenticacion."
+          },
+          "response": []
+        },
+        {
+          "name": "7. Filtrar por categoria",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/comics/?categoria=2",
+              "host": ["{{base_url}}"],
+              "path": ["api", "comics", ""],
+              "query": [
+                {
+                  "key": "categoria",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Filtra los comics de la categoria con id 2 (Manga)."
+          },
+          "response": []
+        },
+        {
+          "name": "8. Buscar comics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/comics/?search=spider",
+              "host": ["{{base_url}}"],
+              "path": ["api", "comics", ""],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "spider"
+                }
+              ]
+            },
+            "description": "Busca por texto en titulo, autor, editorial o descripcion."
+          },
+          "response": []
+        },
+        {
+          "name": "9. Ordenar por precio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/comics/?ordering=-precio",
+              "host": ["{{base_url}}"],
+              "path": ["api", "comics", ""],
+              "query": [
+                {
+                  "key": "ordering",
+                  "value": "-precio"
+                }
+              ]
+            },
+            "description": "Ordena los comics por precio descendente. Usa '-' para descendente."
+          },
+          "response": []
+        },
+        {
+          "name": "10. Paginacion",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/comics/?page=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "comics", ""],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Paginacion: 10 resultados por pagina."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
